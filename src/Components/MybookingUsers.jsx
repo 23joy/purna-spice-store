@@ -16,8 +16,8 @@ const MybookingUsers = ({user}) => {
                 
                 </>
             }
-                <h2>{user?.name}</h2>
-                <p>{user?.email}</p>
+                <h2>Name:{user?.name}</h2>
+                <p>Email:{user?.email}</p>
             </div>
         </Card>
     );

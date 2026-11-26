@@ -10,8 +10,8 @@ const ProductDetailsClient = ({ productDetails, user }) => {
         const booking = {
             userId: user?.id,
             userName: user?.name,
-            userEmail: user.email,
-            userImage:user.image,
+            userEmail: user?.email,
+            userImage:user?.image,
             image,
             name,
             category,

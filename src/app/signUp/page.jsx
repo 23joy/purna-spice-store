@@ -7,17 +7,27 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 
 export default function Basic() {
-    const onSubmit =async (e) => {
+    const onSubmit = async (e) => {
         e.preventDefault();
         const formData = new FormData(e.currentTarget);
-        const user=Object.fromEntries(formData.entries())
+        const user = Object.fromEntries(formData.entries())
+        const imageData = new FormData();
+        imageData.append("image", image);
+        const imgRes = await fetch(`https://api.imgbb.com/1/upload?key=${process.env.IMAGEBB_API_KEY}`,
+            {
+                method: "POST",
+                body: imageData,
+            }
+        )
+        const imgBb = await imgRes.json()
         console.log(user)
-        const{data,error}=await authClient.signUp.email({
-            name:user.name,
-            email:user.email,
-            password:user.password,
+        const { data, error } = await authClient.signUp.email({
+            name: user.name,
+            email: user.email,
+            password: user.password,
+            image: imgBb.image,
         })
-        if(data){
+        if (data) {
             redirect('/')
         }
     };
@@ -32,7 +42,7 @@ export default function Basic() {
                 <TextField isRequired
                     name="name"
                     type="name"
-                    >
+                >
                     <label>নাম</label>
                     <Input placeholder="আপনার নাম"></Input>
                 </TextField>
@@ -50,6 +60,14 @@ export default function Basic() {
                     <Label>ই-মেইল</Label>
                     <Input placeholder="আপনার ই-মেইল" />
                     <FieldError />
+                </TextField>
+                <TextField
+                    name="image"
+                    type="file"
+                    accept="image/*"
+                >
+                    <label>আপনার ছবি</label>
+                    <Input placeholder="আপনার নাম"></Input>
                 </TextField>
                 <TextField
                     isRequired

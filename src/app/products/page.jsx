@@ -10,7 +10,7 @@ const ProductsPage = async () => {
             <div>
                 <h2 className='font-bold text-2xl text-center p-10'>All products</h2>
             </div>
-            <div className=''>
+            <div className='text-end pr-10 pb-5'>
                <Suspense fallback={<p>loading......</p>}>
                 <AddmodalProducts></AddmodalProducts>
                </Suspense>
